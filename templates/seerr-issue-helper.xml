@@ -15,7 +15,7 @@
   <Category>Tools: MediaApp:Other</Category>
   <WebUI/>
   <TemplateURL/>
-  <Icon/>
+  <Icon>https://raw.githubusercontent.com/jor93/seerr-issue-helper-unraid/main/icons/seerr-issue-helper.png</Icon>
   <ExtraParams>--restart=unless-stopped</ExtraParams>
   <PostArgs/>
   <CPUset/>

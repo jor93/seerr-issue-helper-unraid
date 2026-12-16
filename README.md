@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/social.png" alt="seerr-issue-helper: your Seerr issues, sorted out" width="720"></p>
+
 # seerr-issue-helper for Unraid
 
 Unraid template for seerr-issue-helper: it reads the issues users report in Seerr, sorts them with a local AI model
@@ -5,3 +7,7 @@ Unraid template for seerr-issue-helper: it reads the issues users report in Seer
 separate private repository; this one holds only the template Unraid needs.
 
 - `templates/seerr-issue-helper.xml`: the container template. Addresses and keys are empty; fill them in Unraid's form.
+- `icons/seerr-issue-helper.png`: the container icon
+
+<p align="center"><img src="icons/seerr-issue-helper.png" alt="Container icon" width="96">&nbsp;&nbsp;&nbsp;<img src="assets/avatar.png" alt="Avatar" width="96"></p>
+<p align="center"><sub>Container icon in Unraid · avatar for its Discord messages</sub></p>
