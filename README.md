@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/social.png" alt="seerr-issue-helper: your Seerr issues, sorted out" width="720"></p>
+<p align="center"><img src="assets/social.png" alt="seerr-issue-helper: fixes the movie and series problems your users report in Seerr" width="720"></p>
 
 # seerr-issue-helper for Unraid
 
