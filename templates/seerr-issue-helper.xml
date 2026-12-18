@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 <!-- Unraid Docker template (decision 0005). Install steps: README.md#install-on-unraid.
-     Repository follows latest: an update is Force Update in Unraid, never automatic. Secrets have no defaults. -->
+     Repository follows latest: an update is Force Update in Unraid, never automatic. Secrets have no defaults.
+     Addresses and keys come from the folder mounted read-only at /gaia; the capabilities in ExtraParams are what the
+     image's switch to 99:100 needs, nothing more. -->
 <Container version="2">
   <Name>seerr-issue-helper</Name>
   <Repository>ghcr.io/jor93/seerr-issue-helper:latest</Repository>
@@ -16,19 +18,13 @@
   <WebUI/>
   <TemplateURL/>
   <Icon>https://raw.githubusercontent.com/jor93/seerr-issue-helper-unraid/main/icons/seerr-issue-helper.png</Icon>
-  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <ExtraParams>--restart=unless-stopped --cap-drop=ALL --cap-add=SETUID --cap-add=SETGID --cap-add=SETPCAP --security-opt=no-new-privileges</ExtraParams>
   <PostArgs/>
   <CPUset/>
-  <Requires>Seerr, Sonarr, Radarr and Ollama reachable from the container; a Discord webhook. The folder /mnt/user/appdata/seerr-issue-helper must be owned by 99:100 (nobody:users).</Requires>
+  <Requires>Seerr, Sonarr, Radarr and Ollama reachable from the container; a Discord webhook. The settings folder /mnt/user/appdata/gaia must exist (the helper only reads it). The folder /mnt/user/appdata/seerr-issue-helper must be owned by 99:100 (nobody:users).</Requires>
   <Config Name="Config folder" Target="/config" Default="/mnt/user/appdata/seerr-issue-helper" Mode="rw" Description="Holds the state file state.json and the trace log trace.txt. Must be writable by 99:100 (nobody:users)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/seerr-issue-helper</Config>
-  <Config Name="Seerr URL" Target="SEERR_URL" Default="" Mode="" Description="Address of Seerr, http or https, e.g. http://192.168.1.10:5055." Type="Variable" Display="always" Required="true" Mask="false"></Config>
-  <Config Name="Seerr API key" Target="SEERR_API_KEY" Default="" Mode="" Description="Seerr &gt; Settings &gt; General &gt; API Key." Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="Sonarr URL" Target="SONARR_URL" Default="" Mode="" Description="Address of Sonarr, http or https, e.g. http://192.168.1.10:8989." Type="Variable" Display="always" Required="true" Mask="false"></Config>
-  <Config Name="Sonarr API key" Target="SONARR_API_KEY" Default="" Mode="" Description="Sonarr &gt; Settings &gt; General &gt; API Key." Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="Radarr URL" Target="RADARR_URL" Default="" Mode="" Description="Address of Radarr, http or https, e.g. http://192.168.1.10:7878." Type="Variable" Display="always" Required="true" Mask="false"></Config>
-  <Config Name="Radarr API key" Target="RADARR_API_KEY" Default="" Mode="" Description="Radarr &gt; Settings &gt; General &gt; API Key." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Gaia settings" Target="/gaia" Default="/mnt/user/appdata/gaia" Mode="ro" Description="Folder with the addresses and keys, written by a separate tool. Keep it read-only." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/gaia</Config>
   <Config Name="Discord webhook URL" Target="DISCORD_WEBHOOK_URL" Default="" Mode="" Description="Discord channel &gt; Edit Channel &gt; Integrations &gt; Webhooks. https only; holds a token, treat it as a secret." Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="AI model address" Target="OLLAMA_URL" Default="" Mode="" Description="Address of the Ollama server, http or https, e.g. http://192.168.1.10:11434." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="AI model" Target="OLLAMA_MODEL" Default="qwen4-64k:latest" Mode="" Description="Ollama model tag (decision 0006). The model must be pulled on the Ollama server." Type="Variable" Display="always" Required="true" Mask="false">qwen4-64k:latest</Config>
   <Config Name="Required language" Target="REQUIRED_LANGUAGE" Default="de" Mode="" Description="Language every release must have, ISO 639-1 code." Type="Variable" Display="always" Required="false" Mask="false">de</Config>
   <Config Name="Wish languages" Target="WISH_LANGUAGES" Default="en" Mode="" Description="Comma list of languages users may wish for, ISO 639-1 codes; must not contain the required language." Type="Variable" Display="always" Required="false" Mask="false">en</Config>
