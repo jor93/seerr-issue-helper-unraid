@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- Unraid Docker template (decision 0005). Install steps: README.md#install-on-unraid.
+     Repository follows latest: an update is Force Update in Unraid, never automatic. Secrets have no defaults.
+     Addresses and keys come from the folder mounted read-only at /gaia; the capabilities in ExtraParams are what the
+     image's switch to 99:100 needs, nothing more. -->
+<Container version="2">
+  <Name>solvarr</Name>
+  <Repository>ghcr.io/jor93/solvarr:latest</Repository>
+  <Registry>https://github.com/jor93/solvarr-private/pkgs/container/solvarr</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jor93/solvarr-private/issues</Support>
+  <Project>https://github.com/jor93/solvarr</Project>
+  <Overview>Reads the issues users report in Seerr for movies and series and sorts them with a local AI model (Ollama). Language, quality and edition wishes, faulty files and missing episodes are handled through Radarr and Sonarr by fixed release rules (German required, at most 1080p); Solvarr replies in Seerr and posts the rest to Discord. No web UI, no port.</Overview>
+  <Category>Tools: MediaApp:Other</Category>
+  <WebUI/>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/jor93/solvarr/main/icons/solvarr.png</Icon>
+  <ExtraParams>--restart=unless-stopped --cap-drop=ALL --cap-add=SETUID --cap-add=SETGID --cap-add=SETPCAP --security-opt=no-new-privileges</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>Seerr, Sonarr, Radarr and Ollama reachable from the container; a Discord webhook. The settings folder /mnt/user/appdata/gaia must exist (Solvarr only reads it). The folder /mnt/user/appdata/solvarr must be owned by 99:100 (nobody:users).</Requires>
+  <Config Name="Config folder" Target="/config" Default="/mnt/user/appdata/solvarr" Mode="rw" Description="Holds the state file state.json and the trace log trace.txt. Must be writable by 99:100 (nobody:users)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/solvarr</Config>
+  <Config Name="Gaia settings" Target="/gaia" Default="/mnt/user/appdata/gaia" Mode="ro" Description="Folder with the addresses and keys, written by a separate tool. Keep it read-only." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/gaia</Config>
+  <Config Name="Discord webhook URL" Target="DISCORD_WEBHOOK_URL" Default="" Mode="" Description="Discord channel &gt; Edit Channel &gt; Integrations &gt; Webhooks. https only; holds a token, treat it as a secret." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="AI model" Target="OLLAMA_MODEL" Default="qwen4-64k:latest" Mode="" Description="Ollama model tag (decision 0006). The model must be pulled on the Ollama server." Type="Variable" Display="always" Required="true" Mask="false">qwen4-64k:latest</Config>
+  <Config Name="Required language" Target="REQUIRED_LANGUAGE" Default="de" Mode="" Description="Language every release must have, ISO 639-1 code." Type="Variable" Display="always" Required="false" Mask="false">de</Config>
+  <Config Name="Wish languages" Target="WISH_LANGUAGES" Default="en" Mode="" Description="Comma list of languages users may wish for, ISO 639-1 codes; must not contain the required language." Type="Variable" Display="always" Required="false" Mask="false">en</Config>
+  <Config Name="State file" Target="STATE_FILE" Default="/config/state.json" Mode="" Description="Path of the state file inside the container. Leave as is unless you change the config folder's target." Type="Variable" Display="advanced" Required="false" Mask="false">/config/state.json</Config>
+</Container>
