@@ -1,8 +1,8 @@
-# Solvarr for Unraid
+# Solvarr
 
 **Solves the issues your Plex users report in Seerr by itself, with a local LLM, so you don't have to.**
 
-![Solvarr: solves your users' Seerr issues by itself](assets/social.png)
+![Solvarr: solves your users' Seerr issues by itself](assets/solvarr.png)
 
 ## What it does
 
@@ -12,9 +12,7 @@ only the template Unraid needs.
 
 ## Install
 
-- `templates/seerr-issue-helper.xml`: the container template. Addresses and keys are empty; fill them in Unraid's
-  form.
-- `icons/seerr-issue-helper.png`: the container icon. Nothing to fill in.
+`templates/seerr-issue-helper.xml` is the container template. Addresses and keys are empty; fill them in Unraid's form.
 
 <p align="center"><img src="icons/seerr-issue-helper.png" alt="Container icon" width="96">&nbsp;&nbsp;&nbsp;<img src="assets/avatar.png" alt="Avatar" width="96"></p>
 <p align="center"><sub>Container icon in Unraid · avatar for its Discord messages</sub></p>
