@@ -2,7 +2,7 @@
 
 **Solves the issues your users report in Seerr by itself, with a local LLM, so you don't have to.**
 
-![Solvarr: fixes the movie and series problems your users report in Seerr](assets/social.png)
+![Solvarr: solves your users' Seerr issues by itself](assets/social.png)
 
 ## What it does
 
